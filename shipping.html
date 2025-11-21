@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ganpura Shipping Policy - Learn about our shipping process, delivery times, and costs.">
+    <title>Shipping Policy - Ganpura</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/png" href="https://ganpura.in/final_logo.png">
+    
+       <!-- Hotjar Tracking Code for https://ganpura.in/ -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6505562,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #2874f0;
+            --secondary-color: #fb641b;
+            --success-color: #388e3c;
+            --warning-color: #ff9f00;
+            --danger-color: #f62d51;
+            --dark-text: #212121;
+            --light-text: #878787;
+            --border-color: #e0e0e0;
+            --white: #ffffff;
+            --light-gray: #f1f3f6;
+            --card-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            --card-hover-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            --gradient-blue: linear-gradient(135deg, #2874f0 0%, #1e5db8 100%);
+            --gradient-orange: linear-gradient(135deg, #fb641b 0%, #e55100 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: var(--dark-text);
+            background-color: var(--light-gray);
+        }
+
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color) !important;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--dark-text) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            margin: 0 0.2rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            background: rgba(40, 116, 240, 0.1);
+        }
+
+        .cart-count {
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-section {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://ganpura.in/final_logo.png');
+            background-size: cover;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .shipping-section {
+            padding: 3rem 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-text);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-blue);
+            border-radius: 2px;
+        }
+
+        .shipping-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .shipping-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .shipping-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .shipping-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .shipping-item::before {
+            content: '\f058';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .note-card {
+            background: var(--light-gray);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin-top: 2rem;
+            border-radius: 4px;
+        }
+
+        .note-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .note-desc {
+            font-size: 0.95rem;
+            color: var(--dark-text);
+        }
+
+        footer {
+            background: var(--dark-text);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 2rem;
+            text-align: center;
+            color: #aaa;
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 0 2rem;
+            }
+
+            .shipping-content {
+                padding: 0 1rem;
+            }
+
+            .shipping-item {
+                padding-left: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <div class="brand-logo d-flex align-items-center">
+                  <a href="index.html">    <img src="https://i.ibb.co/tTX4NW0p/ganpura.jpg" alt="Ganpura Logo" class="logo-image me-2" style="width: 150px; height: 100px; object-fit: contain; border-radius: 12px; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);"></a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#shop">Store</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#cart" onclick="openSidebar()">
+                            <i class="fas fa-shopping-cart"></i> Cart
+                            <span class="cart-count" id="cart-count-nav">0</span>
+                        </a>
+                    </li>
+                    <!-- <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li> -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Shipping Policy</h1>
+                <p>Fast and reliable delivery for your Ganpura orders</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="shipping-section">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Our Shipping Commitment</h2>
+            <div class="shipping-content">
+                <p class="shipping-text scroll-reveal">At Ganpura, we strive to deliver your orders quickly and securely. We partner with trusted logistics providers to ensure your products reach you in perfect condition.</p>
+                <ul class="shipping-list">
+                    <li class="shipping-item scroll-reveal">
+                        <strong>Delivery Timeline:</strong> Orders are typically delivered within 3-7 business days, depending on your location. Remote areas may take up to 10 business days.
+                    </li>
+                    <li class="shipping-item scroll-reveal">
+                        <strong>Shipping Costs:</strong> Free shipping on orders above ₹999. A flat shipping fee of ₹50 applies to orders below ₹999.
+                    </li>
+                    <li class="shipping-item scroll-reveal">
+                        <strong>Order Processing:</strong> Orders are processed within 1-2 business days. You’ll receive a confirmation email with tracking details once your order ships.
+                    </li>
+                    <li class="shipping-item scroll-reveal">
+                        <strong>International Shipping:</strong> Currently, we ship only within India. Contact our support team for updates on international shipping.
+                    </li>
+                    <li class="shipping-item scroll-reveal">
+                        <strong>Tracking Your Order:</strong> Use our <a href="track.html">Track Order</a> page to monitor your shipment in real-time.
+                    </li>
+                </ul>
+                <div class="note-card scroll-reveal">
+                    <h5 class="note-title"><i class="fas fa-info-circle me-2"></i>Important Notes</h5>
+                    <p class="note-desc">Delivery times may vary due to holidays or unforeseen circumstances. For queries, contact our support team at <a href="mailto:support@ganpura.in">support@ganpura.in</a> or +91 8510930347 (9 AM - 9 PM).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <p><a href="warranty.html"><i class="fas fa-shield-alt"></i> Warranty</a></p>
+                    <p><a href="track.html"><i class="fas fa-shipping-fast"></i> Track Order</a></p>
+                    <p><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></p>
+                    <p><a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a></p>
+                    <p><a href="shipping.html"><i class="fas fa-truck"></i> Shipping</a></p>
+                    <p><a href="term&condition.html"><i class="fas fa-file-alt"></i> Terms & Conditions</a></p>
+                    <p><a href="privacy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a></p>
+                </div>
+                <div class="footer-section">
+                    <h5>Customer Support</h5>
+                    <p><a href="shipping.html">Shipping Info</a></p>
+                    <p><a href="return.html"><i class="fas fa-undo-alt"></i> Return Policy</a></p>
+                    <p><a href="faq.html">FAQ</a></p>
+                    <p><a href="mailto:support@ganpura.in">Support</a></p>
+                    <p><a href="track.html">Track Order</a></p>
+                </div>
+                <div class="footer-section">
+                    <h5>Get in Touch</h5>
+                    <p><i class="fas fa-phone me-2"></i>+91 8510930347</p>
+                    <p><i class="fas fa-envelope me-2"></i>support@ganpura.in</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>Noida, Uttar Pradesh, India</p>
+                    <p><i class="fas fa-clock me-2"></i>Business Hours: 9 AM - 9 PM (Mon-Sun)</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/ganpura.in?mibextid=ZbWKwL" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/ganpura.in?igsh=MWRieDQ3d2I2bW5hNA==" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/918510930347" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2025 Ganpura. All rights reserved.</p>
+                <p class="mt-2"><small>Made in India with ❤️ | Trusted by 50,000+ Happy Customers</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function updateCart() {
+            const cartCount = document.getElementById('cart-count-nav');
+            if (cartCount) {
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+                cartCount.textContent = totalItems;
+            }
+        }
+
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.scroll-reveal:not(.revealed)');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('revealed');
+                }
+            });
+        }
+
+        function openSidebar() {
+            alert('Cart sidebar functionality is not implemented yet.');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCart();
+            revealOnScroll();
+        });
+
+        window.addEventListener('scroll', revealOnScroll);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eshop Mobile Store - OnePlus Smartphones</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --secondary-color: #f7931e;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --dark-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 60px 0;
+        }
+
+        .offer-timer {
+            background: var(--danger-color);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .timer-digit {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 0 5px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .product-card {
+            border: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+
+        .price-section {
+            background: var(--success-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .offer-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--success-color);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .reviews-section {
+            background: #f8f9fa;
+            padding: 50px 0;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .trust-badge {
+            text-align: center;
+            color: var(--success-color);
+        }
+
+        .modal-header {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .payment-option {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover, .payment-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(255,107,53,0.1);
+        }
+
+        .qr-code {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+            
+            .timer-digit {
+                font-size: 1rem;
+                padding: 5px;
+            }
+            
+            .offer-price {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-mobile-alt"></i> Eshop Mobile Store</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#"><i class="fas fa-phone"></i> +91 98765 43210</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">🔥 SPECIAL OFFER! 🔥</h1>
+                    <h2 class="mb-4">OnePlus Nord CE4 lite 5G (mega blue,128 GB) (8GB RAM)</h2>
+                    <h3 class="text-warning mb-4">सिर्फ ₹99 में!</h3>
+                    <p class="lead mb-4">Limited Time Offer - Stock Available!</p>
+                    
+                    <div class="offer-timer">
+                        <h5 class="mb-3">⏰ Offer समाप्त होने में:</h5>
+                        <div class="d-flex justify-content-center">
+                            <div class="timer-digit" id="days">01</div>
+                            <div class="timer-digit" id="hours">23</div>
+                            <div class="timer-digit" id="minutes">59</div>
+                            <div class="timer-digit" id="seconds">45</div>
+                        </div>
+                        <div class="d-flex justify-content-center mt-2">
+                            <small class="me-4">Days</small>
+                            <small class="me-4">Hours</small>
+                            <small class="me-4">Minutes</small>
+                            <small>Seconds</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://i.ibb.co/Cs3T2Pyc/5155-PFA2-N-L-SX569-removebg-preview.png" alt="OnePlus Smartphone" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="product-card">
+                        <div class="row g-0">
+                            <div class="col-md-6">
+                                <div class="position-relative">
+                                    <img src="https://m.media-amazon.com/images/I/5155PFA2N+L._SX569_.jpg" class="product-image main-image" id="mainImage" alt="OnePlus Smartphone">
+                                    <div class="position-absolute top-0 start-0 m-3">
+                                        <span class="badge bg-danger">99% OFF</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Thumbnail Images -->
+                                <div class="d-flex justify-content-center mt-3 gap-2">
+                                    <img src="https://i.ibb.co/Cs3T2Pyc/5155-PFA2-N-L-SX569-removebg-preview.png" class="thumbnail-img border rounded" onclick="changeImage(this.src)" style="width: 60px; height: 60px; cursor: pointer;">
+                                    <img src="https://m.media-amazon.com/images/I/51OL4bX7NsL._SX569_.jpg" class="thumbnail-img border rounded" onclick="changeImage(this.src)" style="width: 60px; height: 60px; cursor: pointer;">
+                                    <img src="https://m.media-amazon.com/images/I/51hUdofDBML._SX569_.jpg" class="thumbnail-img border rounded" onclick="changeImage(this.src)" style="width: 60px; height: 60px; cursor: pointer;">
+                                    <img src="https://m.media-amazon.com/images/I/514DAPo4xjL._SX569_.jpg" class="thumbnail-img border rounded" onclick="changeImage(this.src)" style="width: 60px; height: 60px; cursor: pointer;">
+                                    <img src="https://m.media-amazon.com/images/I/51VMyvmT7ML._SX569_.jpg" class="thumbnail-img border rounded" onclick="changeImage(this.src)" style="width: 60px; height: 60px; cursor: pointer;">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-4">
+                                    <h3 class="fw-bold mb-3">OnePlus Nord CE4 lite 5G (mega blue,128 GB) (8GB RAM)</h3>
+                                    <div class="stars mb-3">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span class="ms-2">(4.8/5) | 2,2847 Reviews</span>
+                                    </div>
+                                    
+                                    <div class="price-section mb-4">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <span class="original-price me-3">₹19,999</span>
+                                            <span class="offer-price">₹99</span>
+                                        </div>
+                                        <p class="mb-0 mt-2">आप बचा रहे हैं: ₹19,900 (99%)</p>
+                                    </div>
+
+                                    <ul class="features-list mb-4">
+                                        <li><i class="fas fa-check text-success me-2"></i> 6.67" AMOLED Display</li>
+                                        <li><i class="fas fa-check text-success me-2"></i> 8GB RAM + 128GB Storage</li>
+                                        <li><i class="fas fa-check text-success me-2"></i> 50MP main Camera with EIS 2MP Depth-Assist Lens and 2MP Macro Lens Front selfie camera:16MP</li>
+                                        <li><i class="fas fa-check text-success me-2"></i> 5500mAh Battery with 67W Charging</li>
+                                        <li><i class="fas fa-check text-success me-2"></i> OxygenOS based on Android 13,oCTA core (processor)</li>
+                                        <li><i class="fas fa-check text-success me-2"></i> In-Display Fingerprint Scanner</li>
+                                    </ul>
+
+                                    <div class="d-grid gap-2 mb-3">
+                                        <button class="btn btn-success btn-lg" onclick="buyNow()">
+                                            <i class="fas fa-bolt me-2"></i>Buy Now - ₹99
+                                        </button>
+                                        <button class="btn btn-primary btn-lg" onclick="addToCart()">
+                                            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                                        </button>
+                                    </div>
+
+                                    <div class="trust-badges">
+                                        <div class="trust-badge">
+                                            <i class="fas fa-shipping-fast fa-2x mb-2"></i>
+                                            <div>2-4 Days Delivery</div>
+                                        </div>
+                                        <div class="trust-badge">
+                                            <i class="fas fa-shield-alt fa-2x mb-2"></i>
+                                            <div>100% Genuine</div>
+                                        </div>
+                                        <div class="trust-badge">
+                                            <i class="fas fa-undo-alt fa-2x mb-2"></i>
+                                            <div>Easy Return</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="sticky-top">
+                        <div class="card border-success mb-4">
+                            <div class="card-header bg-success text-white text-center">
+                                <h5 class="mb-0">🎁 Special Offer!</h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <p class="mb-3">Limited Stock: Only <strong>47 units</strong> left!</p>
+                                <div class="progress mb-3">
+                                    <div class="progress-bar bg-danger" style="width: 78%"></div>
+                                </div>
+                                <p class="text-muted small">78% sold out</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">📞 Customer Support</h6>
+                            </div>
+                            <div class="card-body">
+                                <p><i class="fas fa-phone text-success me-2"></i>+91 18004253800</p>
+                                <p><i class="fab fa-whatsapp text-success me-2"></i>WhatsApp Support</p>
+                                <p class="mb-0"><i class="fas fa-clock me-2"></i>24/7 Available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="text-center mb-5">⭐ Customer Reviews ⭐</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Great phone! Excellent performance and battery life. Worth every penny."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                R
+                            </div>
+                            <div>
+                                <strong>Rahul Sharma</strong>
+                                <div class="text-muted small">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Superb camera and smooth interface. Fast delivery too!"</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                P
+                            </div>
+                            <div>
+                                <strong>Priya Singh</strong>
+                                <div class="text-muted small">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="review-card">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Best mid-range phone. Charging is lightning fast."</p>
+                        <div class="d-flex align-items-center">
+                            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                A
+                            </div>
+                            <div>
+                                <strong>Amit Kumar</strong>
+                                <div class="text-muted small">Verified Buyer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purchase Modal -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Complete Your Order</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="step1" class="step-content">
+                        <h6 class="mb-3">Order Summary</h6>
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <img src="https://m.media-amazon.com/images/I/5155PFA2N+L._SX569_.jpg" class="img-fluid rounded" alt="Product">
+                            </div>
+                            <div class="col-md-8">
+                                <h6>OnePlus Nord CE</h6>
+                                <p class="text-muted">6.7" AMOLED Display, 8GB RAM, 128GB Storage</p>
+                                <div class="d-flex justify-content-between">
+                                    <span>Price:</span>
+                                    <span class="fw-bold text-success">₹99</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h6 class="mb-3">Delivery Information</h6>
+                        <form id="orderForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Mobile Number *</label>
+                                        <input type="tel" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Complete Address *</label>
+                                <textarea class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">City *</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">State *</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label">Pincode *</label>
+                                        <input type="text" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="text-center">
+                            <button class="btn btn-primary btn-lg" onclick="proceedToPayment()">Proceed to Payment</button>
+                        </div>
+                    </div>
+
+                    <div id="step2" class="step-content" style="display: none;">
+                        <h6 class="mb-3">Select Payment Method</h6>
+                        
+                        <div class="payment-options">
+                            <div class="payment-option" onclick="selectPaymentMethod('phonepe')">
+                                <i class="fab fa-google-pay fa-2x text-primary"></i>
+                                <div class="mt-2">PhonePe</div>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('gpay')">
+                                <i class="fab fa-google-pay fa-2x text-success"></i>
+                                <div class="mt-2">Google Pay</div>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('paytm')">
+                                <i class="fas fa-mobile-alt fa-2x text-info"></i>
+                                <div class="mt-2">Paytm</div>
+                            </div>
+                            <div class="payment-option" onclick="selectPaymentMethod('upi')">
+                                <i class="fas fa-qrcode fa-2x text-warning"></i>
+                                <div class="mt-2">UPI</div>
+                            </div>
+                        </div>
+
+                        <div id="paymentDetails" style="display: none;">
+                            <div class="qr-code">
+                                <h6 class="mb-3">🔥 Pay ₹99 & Get Your OnePlus! 📱</h6>
+                                
+                                <!-- Payment Timer -->
+                                <div class="alert alert-warning text-center mb-3">
+                                    <strong>⏰ Payment Time Left: <span id="paymentTimer">01:30</span></strong>
+                                    <div class="progress mt-2">
+                                        <div class="progress-bar bg-warning" id="paymentProgress" style="width: 100%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 text-center">
+                                        <div class="qr-container p-3 border rounded bg-white">
+                                            <div id="qrcode" style="width: 200px; height: 200px; margin: auto;"></div>
+                                        </div>
+                                        <p class="text-primary fw-bold mt-2">Scan & Pay ₹99</p>
+                                        <p class="text-muted small">UPI ID: ganpura976701.rzp@rxairtel</p>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="copyUPI()">
+                                            <i class="fas fa-copy"></i> Copy UPI ID
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <h6 class="text-center mb-3">Or Pay Direct:</h6>
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-primary" onclick="redirectToPhonePe()">
+                                                <i class="fab fa-paypal me-2"></i>Pay with PhonePe
+                                            </button>
+                                            <button class="btn btn-success" onclick="redirectToGPay()">
+                                                <i class="fab fa-google-pay me-2"></i>Pay with Google Pay
+                                            </button>
+                                            <button class="btn btn-info" onclick="redirectToPaytm()">
+                                                <i class="fas fa-mobile-alt me-2"></i>Pay with Paytm
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="alert alert-info mt-3 small">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            Apps will open automatically for payment
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <p class="text-muted mb-3">✅ After successful payment, click below:</p>
+                                <button class="btn btn-success btn-lg pulse-animation" onclick="confirmPayment()">
+                                    <i class="fas fa-check-circle me-2"></i>Payment Completed
+                                </button>
+                                
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        Having trouble? Call: <a href="tel:+9118004253800" class="text-primary">+91 18004253800</a>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="step3" class="step-content" style="display: none;">
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <i class="fas fa-check-circle fa-5x text-success"></i>
+                            </div>
+                            <h4 class="text-success mb-3">Order Confirmed!</h4>
+                            <p class="mb-4">Thank you for your purchase! Your order has been placed successfully.</p>
+                            
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="mb-3">Order Details</h6>
+                                    <p><strong>Order ID:</strong> #GMP<span id="orderId">123456</span></p>
+                                    <p><strong>Product:</strong> OnePlus Nord CE</p>
+                                    <p><strong>Amount Paid:</strong> ₹99</p>
+                                    <p><strong>Delivery:</strong> 2-4 Working Days</p>
+                                    
+                                    <div class="alert alert-info mt-3">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        You will receive SMS/WhatsApp updates about your order status.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-mobile-alt"></i> Eshop Mobile Store</h5>
+                    <p class="text-muted">Your trusted partner for premium smartphones at unbeatable prices.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6>Contact Info</h6>
+                    <p><i class="fas fa-phone me-2"></i>+91 18004253800</p>
+                    <p><i class="fas fa-envelope me-2"></i>support@eshopmobile.com</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>Eshop, Rajasthan</p>
+                </div>
+                <div class="col-md-4">
+                    <h6>Quick Links</h6>
+                    <p><a href="#" class="text-muted text-decoration-none">Privacy Policy</a></p>
+                    <p><a href="#" class="text-muted text-decoration-none">Terms & Conditions</a></p>
+                    <p><a href="#" class="text-muted text-decoration-none">Return Policy</a></p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 Eshop Mobile Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Timer functionality
+        function updateTimer() {
+            const now = new Date().getTime();
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 2);
+            tomorrow.setHours(0, 0, 0, 0);
+            const distance = tomorrow.getTime() - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                document.querySelector('.offer-timer').innerHTML = '<h5 class="text-warning">⚠️ Offer Expired!</h5>';
+            }
+        }
+
+        // Update timer every second
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Image gallery functionality
+        function changeImage(newSrc) {
+            document.getElementById('mainImage').src = newSrc;
+        }
+
+        // Cart functionality
+        let cart = [];
+        
+        function addToCart() {
+            const item = {
+                id: 1,
+                name: 'OnePlus Nord CE',
+                price: 99,
+                image: document.getElementById('mainImage').src
+            };
+            
+            cart.push(item);
+            alert('Product added to cart!');
+            updateCartCount();
+        }
+
+        function buyNow() {
+            showPurchaseModal();
+        }
+
+        function showPurchaseModal() {
+            const modal = new bootstrap.Modal(document.getElementById('purchaseModal'));
+            modal.show();
+        }
+
+        function proceedToPayment() {
+            const form = document.getElementById('orderForm');
+            if (form.checkValidity()) {
+                document.getElementById('step1').style.display = 'none';
+                document.getElementById('step2').style.display = 'block';
+            } else {
+                form.reportValidity();
+            }
+        }
+
+        let selectedMethod = '';
+
+        function selectPaymentMethod(method) {
+            // Remove previous selections
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            event.target.closest('.payment-option').classList.add('selected');
+            
+            selectedMethod = method;
+            
+            // Show payment details
+            document.getElementById('paymentDetails').style.display = 'block';
+            
+            // Generate QR Code
+            document.getElementById('qrcode').innerHTML = ''; // Clear previous QR
+            const upiUrl = `upi://pay?pa=ganpura976701.rzp@rxairtel&pn=Ganpura%20Mobile%20Store&am=99&cu=INR&tn=OnePlus%20Nord%20CE`;
+            new QRCode(document.getElementById("qrcode"), {
+                text: upiUrl,
+                width: 200,
+                height: 200,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+            
+            // Start payment timer
+            startPaymentTimer();
+        }
+
+        function startPaymentTimer() {
+            let timeLeft = 90; // 1:30 in seconds
+            const timerElement = document.getElementById('paymentTimer');
+            const progressElement = document.getElementById('paymentProgress');
+            
+            const interval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+                const seconds = (timeLeft % 60).toString().padStart(2, '0');
+                timerElement.textContent = `${minutes}:${seconds}`;
+                
+                const progress = (timeLeft / 90) * 100;
+                progressElement.style.width = `${progress}%`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    alert('Payment time expired. Please try again.');
+                    bootstrap.Modal.getInstance(document.getElementById('purchaseModal')).hide();
+                }
+            }, 1000);
+        }
+
+        function copyUPI() {
+            navigator.clipboard.writeText('ganpura976701.rzp@rxairtel').then(() => {
+                alert('UPI ID copied to clipboard!');
+            });
+        }
+
+        function redirectToPhonePe() {
+            const upiUrl = `phonepe://pay?pa=ganpura976701.rzp@rxairtel&pn=Ganpura%20Mobile%20Store&am=99&cu=INR&tn=OnePlus%20Nord%20CE`;
+            window.location.href = upiUrl;
+        }
+
+        function redirectToGPay() {
+            const upiUrl = `tez://upi/pay?pa=ganpura976701.rzp@rxairtel&pn=Ganpura%20Mobile%20Store&am=99&cu=INR&tn=OnePlus%20Nord%20CE`;
+            window.location.href = upiUrl;
+        }
+
+        function redirectToPaytm() {
+            const upiUrl = `paytmmp://pay?pa=ganpura976701.rzp@rxairtel&pn=Ganpura%20Mobile%20Store&am=99&cu=INR&tn=OnePlus%20Nord%20CE`;
+            window.location.href = upiUrl;
+        }
+
+        function confirmPayment() {
+            // Generate random order ID
+            const orderId = Math.floor(Math.random() * 900000) + 100000;
+            document.getElementById('orderId').textContent = orderId;
+            
+            // Show success step
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step3').style.display = 'block';
+            
+            // Auto close modal after 5 seconds
+            setTimeout(() => {
+                bootstrap.Modal.getInstance(document.getElementById('purchaseModal')).hide();
+                
+                // Show delivery message
+                setTimeout(() => {
+                    alert('🎉 Order Confirmed! You will receive your OnePlus in 2-4 days. Thank you for shopping with Ganpura Mobile Store!');
+                }, 500);
+            }, 5000);
+        }
+
+        function updateCartCount() {
+            // Update cart count in UI if you have a cart icon
+            console.log('Cart items:', cart.length);
+        }
+
+        // Auto-scroll to product on page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.querySelector('.product-card').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 1000);
+        });
+
+        // Fake live user activity
+        const activities = [
+            "Rahul from Mumbai just bought this phone!",
+            "Priya from Delhi added to cart",
+            "Amit from Bangalore just placed an order",
+            "Sneha from Chennai bought this phone",
+            "Vikash from Kolkata just ordered"
+        ];
+
+        function showActivity() {
+            const activity = activities[Math.floor(Math.random() * activities.length)];
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-success position-fixed';
+            notification.style.cssText = 'top: 100px; right: 20px; z-index: 9999; max-width: 300px; animation: slideInRight 0.5s ease';
+            notification.innerHTML = `
+                <small><i class="fas fa-user me-2"></i>${activity}</small>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Show activity every 8-15 seconds
+        setInterval(showActivity, Math.random() * 7000 + 8000);
+
+        // Add CSS for slide animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            .pulse-animation {
+                animation: pulse 1.5s infinite;
+            }
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+    <script>
+// Right click disable
+document.addEventListener("contextmenu", function(e){
+  e.preventDefault();
+  alert("Right click is disabled!");
+}, false);
+
+// Disable F12, Ctrl+Shift+I, Ctrl+U
+document.onkeydown = function(e) {
+  if (e.keyCode == 123) { // F12
+    alert("Developer Tools Disabled!");
+    return false;
+  }
+  if (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) {
+    alert("Developer Tools Disabled!");
+    return false;
+  }
+  if (e.ctrlKey && (e.keyCode == 'U'.charCodeAt(0) || e.keyCode == 'S'.charCodeAt(0))) {
+    alert("Viewing Source Disabled!");
+    return false;
+  }
+};
+
+// Inspect Element Detect (interval check)
+setInterval(function() {
+  const before = new Date().getTime();
+  debugger;
+  const after = new Date().getTime();
+  if (after - before > 100) {
+    alert("Developer Tools Detected! Closing Page.");
+    window.close();
+  }
+}, 2000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification with Fast2SMS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .nav-link {
+            color: blue;
+            text-decoration: underline;
+            cursor: pointer;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="home" class="section active">
+        <h1>Welcome to Home Page</h1>
+        <p>Click below to verify your mobile number using OTP.</p>
+        <span class="nav-link" onclick="showSection('otp')">Go to OTP Verification</span>
+    </div>
+
+    <div id="otp" class="section">
+        <h1>OTP Verification</h1>
+        <input type="text" id="mobile" placeholder="Enter Mobile Number" maxlength="10">
+        <button onclick="sendOTP()">Send OTP</button>
+        <br>
+        <input type="text" id="otpInput" placeholder="Enter OTP" maxlength="6">
+        <button onclick="verifyOTP()">Verify OTP</button>
+        <br>
+        <span class="nav-link" onclick="showSection('home')">Back to Home</span>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        // Function to switch between sections
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('message').textContent = '';
+        }
+
+        // Function to send OTP via backend
+        async function sendOTP() {
+            const mobile = document.getElementById('mobile').value;
+            const messageElement = document.getElementById('message');
+
+            // Validate mobile number
+            if (!/^[6-9]\d{9}$/.test(mobile)) {
+                messageElement.textContent = 'Please enter a valid 10-digit Indian mobile number';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/send-otp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ mobile }),
+                });
+
+                const data = await response.json();
+                messageElement.textContent = data.message;
+            } catch (error) {
+                messageElement.textContent = 'Error sending OTP: ' + error.message;
+            }
+        }
+
+        // Function to verify OTP via backend
+        async function verifyOTP() {
+            const mobile = document.getElementById('mobile').value;
+            const otpInput = document.getElementById('otpInput').value;
+            const messageElement = document.getElementById('message');
+
+            try {
+                const response = await fetch('http://localhost:3000/verify-otp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ mobile, otp: otpInput }),
+                });
+
+                const data = await response.json();
+                messageElement.textContent = data.message;
+            } catch (error) {
+                messageElement.textContent = 'Error verifying OTP: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

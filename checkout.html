@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your purchase at Ganpura with our secure checkout process.">
+    <title>Ganpura - Checkout</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/60m7b2wb/divya-2.png">
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1344606196832474');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=1344606196832474&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <!-- Hotjar Tracking Code for https://ganpura.in/ -->
+    <script>
+        (function(h,o,t,j,a,r){
+            h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+            h._hjSettings={hjid:6505562,hjsv:6};
+            a=o.getElementsByTagName('head')[0];
+            r=o.createElement('script');r.async=1;
+            r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+            a.appendChild(r);
+        })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #FFFFFF;
+            --secondary-bg: #F8F9FA;
+            --accent-blue: #007BFF;
+            --accent-blue-light: #339FFF;
+            --text-dark: #2C2C2C;
+            --text-muted: #6C757D;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --gradient-accent: linear-gradient(135deg, #007BFF, #339FFF);
+            --glow-blue: 0 0 15px rgba(0, 123, 255, 0.3);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: var(--primary-bg);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(0, 123, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 123, 255, 0.08) 0%, transparent 50%);
+            opacity: 0.5;
+            z-index: -2;
+            animation: twinkle 8s ease-in-out infinite alternate;
+        }
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(0, 123, 255, 0.05) 50%, transparent 70%);
+            z-index: -1;
+            animation: shimmer 6s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+        @keyframes shimmer {
+            0%, 100% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 123, 255, 0.2); }
+            50% { box-shadow: 0 0 25px rgba(0, 123, 255, 0.4); }
+        }
+        .navbar {
+            background: var(--primary-bg);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 123, 255, 0.2);
+            box-shadow: 0 4px 15px var(--shadow-light);
+            transition: all 0.3s ease;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .navbar.scrolled {
+            padding: 0.7rem 0;
+            background: var(--secondary-bg);
+        }
+        .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.6rem, 4.5vw, 2rem);
+            font-weight: 900;
+            color: var(--accent-blue) !important;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 15px var(--shadow-light);
+        }
+        .nav-link {
+            font-size: clamp(0.9rem, 2.8vw, 1rem);
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            padding: 0.6rem 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: left 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--accent-blue) !important;
+            transform: translateY(-2px);
+        }
+        .nav-link:hover::before {
+            left: 0;
+        }
+        .cart-count {
+            background: var(--gradient-accent);
+            color: var(--primary-bg);
+            border-radius: 50%;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.2rem, 5.5vw, 3.5rem);
+            font-weight: 900;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px var(--shadow-light);
+            animation: slideUp 0.8s ease-out;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+        .checkout-form {
+            background: var(--secondary-bg);
+            border: 1px solid rgba(0, 123, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px var(--shadow-light);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .checkout-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 123, 255, 0.05), transparent);
+            transition: left 1s ease;
+        }
+        .checkout-form:hover::before {
+            left: 100%;
+        }
+        .checkout-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px var(--shadow-light);
+        }
+        .checkout-form h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+        }
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+        .form-control {
+            background: var(--primary-bg);
+            border: 2px solid rgba(0, 123, 255, 0.3);
+            color: var(--text-dark);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            transition: all 0.3s ease;
+        }
+        .form-control:focus {
+            background: var(--primary-bg);
+            color: var(--text-dark);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+        .input-group .form-control {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        .coupon-applied {
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: var(--primary-bg);
+            border: none;
+            border-radius: 25px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-blue-light), #66B2FF);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+        }
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        .btn-primary:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+        .btn-primary.w-100 {
+            animation: float 3s ease-in-out infinite;
+        }
+        .input-group .btn-primary {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            padding: 0.9rem 1.5rem;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--secondary-bg);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 123, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .cart-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(0, 123, 255, 0.4);
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+        .cart-item img {
+            width: clamp(50px, 10vw, 60px);
+            height: clamp(50px, 10vw, 60px);
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 1rem;
+            box-shadow: 0 4px 10px var(--shadow-light);
+            transition: transform 0.3s ease;
+        }
+        .cart-item img:hover {
+            transform: scale(1.1);
+        }
+        .cart-item .item-details {
+            flex-grow: 1;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+        .cart-item .item-details p {
+            margin: 0;
+            line-height: 1.4;
+        }
+        .cart-item input {
+            width: 55px;
+            padding: 0.3rem;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            background: var(--primary-bg);
+            border: 1px solid rgba(0, 123, 255, 0.3);
+            color: var(--text-dark);
+            text-align: center;
+        }
+        .cart-item .btn-danger {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        .cart-item .btn-danger:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+        }
+        .order-summary {
+            position: sticky;
+            top: 100px;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding: 0.5rem 0;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+        .summary-item.total {
+            border-top: 2px solid var(--accent-blue);
+            padding-top: 1rem;
+            font-weight: 700;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            color: var(--accent-blue);
+        }
+        .trust-approvals {
+            background: var(--secondary-bg);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(0, 123, 255, 0.2);
+        }
+        .trust-approvals h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+        }
+        .trust-approvals img {
+            height: 40px;
+            margin: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+        .trust-approvals img:hover {
+            transform: scale(1.1);
+        }
+        footer {
+            background: var(--secondary-bg);
+            color: var(--text-dark);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+            border-top: 1px solid rgba(0, 123, 255, 0.2);
+            margin-top: 2rem;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: var(--secondary-bg);
+            border: 2px solid rgba(0, 123, 255, 0.3);
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .radio-option:hover {
+            border-color: var(--accent-blue);
+            background: var(--primary-bg);
+        }
+        .radio-option input[type="radio"] {
+            margin-right: 0.8rem;
+            accent-color: var(--accent-blue);
+        }
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 123, 255, 0.3);
+            border-top: 3px solid var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        /* Popup Styles */
+        .order-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .order-popup-content {
+            background: var(--primary-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 25px var(--shadow-light);
+            position: relative;
+            animation: slideUp 0.5s ease-out;
+            border: 2px solid var(--accent-blue);
+        }
+        .order-popup-content h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--accent-blue);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .order-popup-content p {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        .order-popup-content .order-details {
+            background: var(--secondary-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .order-popup-content .btn-primary {
+            width: 100%;
+            text-align: center;
+        }
+        .order-popup-content .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .order-popup-content .close-btn:hover {
+            color: var(--accent-blue);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0.8rem 0;
+            }
+            .checkout-form {
+                padding: 1.5rem;
+            }
+            .section-title {
+                margin-bottom: 1.5rem;
+            }
+            .cart-item {
+                padding: 0.8rem;
+            }
+            .cart-item img {
+                margin-right: 0.8rem;
+            }
+            .order-summary {
+                position: static;
+                margin-top: 2rem;
+            }
+            .trust-approvals {
+                padding: 1.5rem 0;
+            }
+            .order-popup-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+        }
+        @media (max-width: 576px) {
+            .checkout-form {
+                padding: 1rem;
+                border-radius: 10px;
+            }
+            .trust-approvals img {
+                height: 35px;
+                margin: 0.4rem 0.6rem;
+            }
+            .cart-item {
+                padding: 0.6rem;
+            }
+            .cart-item input {
+                width: 45px;
+            }
+            .order-popup-content {
+                padding: 1rem;
+            }
+            .order-popup-content h3 {
+                font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--secondary-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-accent);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--accent-blue-light), #66B2FF);
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <!-- Order Confirmation Popup -->
+    <div class="order-popup" id="order-popup">
+        <div class="order-popup-content">
+            <span class="close-btn" onclick="closeOrderPopup()">&times;</span>
+            <h3><i class="fas fa-check-circle me-2"></i>Order Confirmed!</h3>
+            <div class="order-details" id="order-details-display"></div>
+            <button class="btn btn-primary" onclick="closeOrderPopup()">Continue Shopping</button>
+        </div>
+    </div>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a href="index.html"><img src="https://i.ibb.co/tTX4NW0p/ganpura.jpg" alt="Ganpura Logo" class="logo-image me-2" style="width: 150px; height: 100px; object-fit: contain; border-radius: 12px; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#cart" aria-label="Cart"><i class="fas fa-shopping-cart me-1"></i>Cart<span class="cart-count" id="cart-count">0</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <br><br>
+    <!-- Checkout Section -->
+    <section id="checkout" class="py-5 mt-5">
+        <div class="container">
+            <h2 class="section-title">🛒 Secure Checkout</h2>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="checkout-form">
+                        <h4><i class="fas fa-user-circle me-2"></i>Billing & Shipping Details</h4>
+                        <form id="checkout-form" action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="919dd961-ba46-4d67-9dae-9ee17de8035c">
+                            <input type="hidden" name="subject" value="New Order Confirmation from Ganpura">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label"><i class="fas fa-user me-2"></i>Full Name</label>
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label"><i class="fas fa-envelope me-2"></i>Email Address</label>
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="your@email.com" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label"><i class="fas fa-map-marker-alt me-2"></i>Complete Address</label>
+                                <input type="text" class="form-control" id="address" name="address" placeholder="Street address, building, apartment" required>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="city" class="form-label"><i class="fas fa-city me-2"></i>City</label>
+                                    <input type="text" class="form-control" id="city" name="city" placeholder="Your city" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="number" class="form-label"><i class="fas fa-phone me-2"></i>Mobile no:</label>
+                                    <input type="number" class="form-control" id="number" name="number" placeholder="Enter your no." required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="pincode" class="form-label"><i class="fas fa-mail-bulk me-2"></i>Pincode</label>
+                                    <input type="text" class="form-control" id="pincode" name="pincode" placeholder="6-digit pincode" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="coupon" class="form-label"><i class="fas fa-tags me-2"></i>Coupon Code</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="coupon" placeholder="Enter coupon code">
+                                    <button class="btn btn-primary" type="button" onclick="applyCoupon()"><i class="fas fa-check me-1"></i>Apply</button>
+                                </div>
+                                <p class="coupon-applied" id="coupon-result"></p>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label"><i class="fas fa-credit-card me-2"></i>Payment Method</label>
+                                <div class="radio-option">
+                                    <input type="radio" name="payment" value="COD" id="cod" checked>
+                                    <label for="cod"><i class="fas fa-money-bill-wave me-2"></i>Cash on Delivery</label>
+                                </div>
+                            </div>
+                            <input type="hidden" name="order_id" id="order-id">
+                            <textarea name="order_details" class="d-none" id="order-details"></textarea>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-shopping-bag me-2"></i>Place Order Securely
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="checkout-form order-summary">
+                        <h4><i class="fas fa-receipt me-2"></i>Order Summary</h4>
+                        <div id="checkout-cart-items" class="mb-3"></div>
+                        <hr style="border-color: rgba(0, 123, 255, 0.2);">
+                        <div class="summary-item">
+                            <span>Subtotal:</span>
+                            <span>₹<span id="checkout-subtotal">0</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Shipping:</span>
+                            <span>₹<span id="checkout-shipping">0</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Discount:</span>
+                            <span style="color: #28a745;">-₹<span id="checkout-discount">0</span></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total Amount:</span>
+                            <span>₹<span id="checkout-total">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Trust Approvals -->
+    <section class="trust-approvals">
+        <div class="container">
+            <h4><i class="fas fa-shield-alt me-2"></i>Trusted by Thousands</h4>
+            <div class="d-flex justify-content-center align-items-center flex-wrap">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/050/703/354/small/secure-payment-label-maximum-security-and-reliability-when-paying-online-png.png" alt="Secure Payment">
+                <img src="https://www.pngkey.com/png/full/901-9010945_authentic-stamp-png-authentic-stamp-transparent-png.png" alt="100% Authentic">
+                <img src="https://pngimg.com/d/free_shipping_PNG2.png" alt="Free Shipping">
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-copyright me-2"></i>2025 Ganpura. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Acnos® Premium Stainless Steel Analog Watch for Men Combo Pack of 2 Arrival Black Brown Blue Silver",
+                price: 490,
+                originalPrice: 2199,
+                discount: "78% Off",
+                images: ["https://m.media-amazon.com/images/I/71w3BYQMFZL._SX679_.jpg", "https://m.media-amazon.com/images/I/51d00zePoOL._SX679_.jpg", "https://m.media-amazon.com/images/I/61Cvi3RcjkL._SX679_.jpg", "https://m.media-amazon.com/images/I/61K3fQ9RjXL._SX679_.jpg"],
+                description: "Product details: Case diameter 36 Millimetres, Band colour BLACK-SILVER, Band material type Stainless Steel, Warranty type Manufacturer, Watch movement type Quartz, Item weight 30 Grams, Country of Origin India",
+                category: "Watch",
+                reviews: [{ rating: 4.2, comment: "Beautifully crafted silver watch!", user: "Amit" }, { rating: 4, comment: "Great quality book and watch.", user: "Priya" }],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.2,
+                reviewCount: 156
+            },
+            {
+                id: 2,
+                name: "Matrix Antique 2.0 Day & Date Softest Silicone Strap Analog Watch for Men & Boys",
+                price: 449,
+                originalPrice: 1999,
+                discount: "77% Off",
+                images: [
+                    "https://m.media-amazon.com/images/I/71eCLylVunL._SX679_.jpg",
+                    "https://m.media-amazon.com/images/I/71hIXg9d6AL._SX679_.jpg",
+                    "https://m.media-amazon.com/images/I/71Dx3zk2QSL._SX679_.jpg",
+                    "https://m.media-amazon.com/images/I/71B4dSrAPzL._SX679_.jpg",
+                    "https://m.media-amazon.com/images/I/711NXCmUfbL._SX679_.jpg",
+                    "https://m.media-amazon.com/images/I/719REqcsdEL._SX569_.jpg",
+                    "https://m.media-amazon.com/images/I/61sARb8DGRL._SX679_.jpg"
+                ],
+                description: "Dial: Brass Metal Dial With Silver Needles & Day & Date Feature, Strap & Case: Softest Silicon Strap | Stainless Steel Case, Machinery: Japanese Quartz Machinery With Original Sony Batteries Which Last More Than 2 Years",
+                category: "Watch",
+                colors: ["Black", "White", "Blue"],
+                reviews: [
+                    { rating: 5, comment: "Bahut hi stylish aur classy watch hai.", user: "Rohit" },
+                    { rating: 4, comment: "Good for daily wear, strap quality is nice.", user: "Arjun" },
+                    { rating: 5, comment: "Perfect gift for my brother, he loved it!", user: "Nisha" },
+                    { rating: 4, comment: "Quality thik hai, price ke hisaab se best.", user: "Deepak" },
+                    { rating: 5, comment: "Looks premium at this price, totally worth it.", user: "Priya" },
+                    { rating: 4, comment: "Achhi fitting aur comfortable strap.", user: "Saurabh" },
+                    { rating: 5, comment: "Lightweight and stylish design.", user: "Ankita" },
+                    { rating: 4, comment: "Day and date feature working properly.", user: "Imran" },
+                    { rating: 5, comment: "Bahut sundar lagti hai pehne pe.", user: "Sonu" },
+                    { rating: 4, comment: "Value for money, must buy!", user: "Kabir" },
+                    { rating: 5, comment: "Delivery fast thi, packaging bhi achhi.", user: "Ramesh" },
+                    { rating: 4, comment: "Thoda aur bada dial hota toh perfect hota.", user: "Meera" },
+                    { rating: 5, comment: "Best watch under 500 rupees!", user: "Vikram" },
+                    { rating: 4, comment: "Overall good product, satisfied.", user: "Shalini" },
+                    { rating: 5, comment: "Sony battery wali baat sach hai, long lasting.", user: "Harish" },
+                    { rating: 4, comment: "Nice packaging and stylish look.", user: "Neha" },
+                    { rating: 5, comment: "Mere husband ko gift diya, he is very happy.", user: "Pooja" },
+                    { rating: 4, comment: "Budget friendly and premium look.", user: "Sandeep" },
+                    { rating: 5, comment: "Awesome design, feels like costly watch.", user: "Divya" },
+                    { rating: 4, comment: "Good for college students.", user: "Rajesh" },
+                    { rating: 5, comment: "Lightweight and comfortable strap.", user: "Anjali" },
+                    { rating: 4, comment: "Not too heavy, easy to wear daily.", user: "Karan" },
+                    { rating: 5, comment: "Really impressed with quality at this price.", user: "Farhan" },
+                    { rating: 4, comment: "Nice finishing, silver needles shine.", user: "Swati" },
+                    { rating: 5, comment: "Dikhne me branded lagti hai.", user: "Amit" },
+                    { rating: 4, comment: "Good product, thoda late delivery hua.", user: "Jyoti" },
+                    { rating: 5, comment: "Stylish and durable.", user: "Gaurav" },
+                    { rating: 4, comment: "Date feature thoda chhota hai but ok.", user: "Sunita" },
+                    { rating: 5, comment: "My dad liked it very much.", user: "Manish" },
+                    { rating: 4, comment: "Watch ka dial bahut premium lagta hai.", user: "Ishita" },
+                    { rating: 5, comment: "Amazing design, satisfied purchase.", user: "Nikhil" },
+                    { rating: 4, comment: "Decent product for this range.", user: "Ali" },
+                    { rating: 5, comment: "Best deal under 500!", user: "Tanvi" },
+                    { rating: 4, comment: "Overall satisfied, will recommend.", user: "Abhishek" },
+                    { rating: 5, comment: "Looks very cool on wrist.", user: "Sameer" },
+                    { rating: 4, comment: "Good quality strap, soft material.", user: "Parul" },
+                    { rating: 5, comment: "Totally worth it, 5 stars.", user: "Vipin" },
+                    { rating: 4, comment: "Perfect for casual outfits.", user: "Sneha" },
+                    { rating: 5, comment: "Mere dost ko bhi pasand aayi.", user: "Ankur" },
+                    { rating: 4, comment: "Satisfied with the purchase.", user: "Jatin" },
+                    { rating: 5, comment: "Bahut hi premium finish hai.", user: "Preeti" },
+                    { rating: 4, comment: "Good for gifting purpose.", user: "Akash" },
+                    { rating: 5, comment: "Fabulous product, totally happy.", user: "Ravi" },
+                    { rating: 4, comment: "Nice quality strap, good for daily use.", user: "Komal" },
+                    { rating: 5, comment: "Best in this budget range.", user: "Shivam" },
+                    { rating: 4, comment: "Delivery thoda slow tha but product accha hai.", user: "Mahesh" },
+                    { rating: 5, comment: "Great watch, recommended.", user: "Zoya" },
+                    { rating: 4, comment: "Achhi hai lekin box aur strong hota toh best.", user: "Tanya" },
+                    { rating: 5, comment: "Loved the design, totally satisfied.", user: "Arnav" },
+                    { rating: 4, comment: "Good one for gifting.", user: "Simran" },
+                    { rating: 5, comment: "Really beautiful watch.", user: "Chirag" },
+                    { rating: 4, comment: "Value for money product.", user: "Payal" },
+                    { rating: 5, comment: "Awesome watch, packaging also good.", user: "Kavita" },
+                    { rating: 4, comment: "Nice design but strap slightly loose.", user: "Ajay" },
+                    { rating: 5, comment: "Worth every penny!", user: "Deepika" },
+                    { rating: 4, comment: "Mast lagti hai hand pe.", user: "Harpreet" },
+                    { rating: 5, comment: "Highly recommended.", user: "Kushal" },
+                    { rating: 4, comment: "Thoda late mila but good watch.", user: "Mehul" },
+                    { rating: 5, comment: "Excellent quality and look.", user: "Vidhi" }
+                ],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.3,
+                reviewCount: 60
+            },
+            {
+                id: 3,
+                name: "TIMEWEAR Analog Day Date Functioning Stainless Steel Chain Watch for Men",
+                price: 379,
+                originalPrice: 1799,
+                discount: "79% Off",
+                images: ["https://m.media-amazon.com/images/I/81nj6IlZpVL._SY679_.jpg", "https://m.media-amazon.com/images/I/51sKbIrGvkL._SX569_.jpg", "https://m.media-amazon.com/images/I/716QkxqyjbL._SY679_.jpg"],
+                description: "Brand: TIMEWEAR | Model: Analog Day-Date Stainless Steel Chain Watch for Men | Dial Color: Premium White with Day & Date Display | Dial Diameter: 38mm – Elegant & Perfect Fit for Men's Wrists | Case Thickness: 8mm Slim Profile – Lightweight & Stylish | Band Width: 22mm Stainless Steel Chain with Polished Finish | Wrist Fit: Adjustable Strap – Max Perimeter 220mm, Min Perimeter 160mm | Case Material: High-Grade 316L Stainless Steel with Anti-Corrosion Coating | Glass: Scratch-Resistant Mineral Crystal with Clear Visibility | Movement: High-Precision Japanese Quartz Movement with Day-Date Function | Water Resistance: 5 ATM (50m) – Suitable for Everyday Water Exposure | Back Cover: Screw-Locked Stainless Steel Back for Long-Lasting Durability | Clasp Type: Fold-Over Clasp with Safety Lock for Secure Fit | Durability: Shock-Resistant & Dust-Proof Design for Daily Wear | Weight: Balanced & Comfortable for All-Day Use | Style: Premium, Minimalist & Formal – Perfect for Office, Casual, & Party Wear | Packaging: TIMEWEAR Premium Box with Soft Cushion & Warranty Card | Warranty: 1-Year Manufacturer Warranty with Free Battery Replacement | Ideal For: Professionals, Daily Wear, Gifting & Watch Enthusiasts Looking for Style & Functionality",
+                category: "Watch",
+                reviews: [
+                    { rating: 5, comment: "Watch mast hai yaar, daily use ke liye perfect 👌", user: "Rohit" },
+                    { rating: 4.9, comment: "Color bilkul waise hi hai jaise photo me, strap bhi soft hai.", user: "Sneha" },
+                    { rating: 5, comment: "Bahut classy lag rahi hai, sab notice karte hain 😍", user: "Vikram" },
+                    { rating: 4.8, comment: "Delivery time pe aayi, packaging solid thi 👍", user: "Anjali" },
+                    { rating: 5, comment: "Bahut khubsoorat hai, girlfriend ko gift di thi.", user: "Ankit" },
+                    { rating: 5, comment: "Watch ka shine dekh ke sab wow bol rahe.", user: "Reena" }
+                ],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.3,
+                reviewCount: 189
+            },
+            {
+                id: 4,
+                name: "Analog Stainless Steel Strap Combo Watch for Boys and Mens Watches for Man Pack of 3",
+                price: 899,
+                originalPrice: 1999,
+                discount: "55% Off",
+                images: ["https://m.media-amazon.com/images/I/81uJmjfAS8L._SX679_.jpg", "https://m.media-amazon.com/images/I/71S5wv8Zs1L._SY679_.jpg", "https://m.media-amazon.com/images/I/718jrBDap3L._SY679_.jpg"],
+                description: "Strap Material: High Quality Stainless Steel watch For Gift| Movement: Analogue Watch For Men, Dial Color: Black Blue Silver Men Watch | Strap Color: Silver Watches For Men Latest Stylish",
+                category: "Watch",
+                reviews: [{ rating: 4.2, comment: "Really Very nice watch!", user: "Meera" }, { rating: 4, comment: "Helps me look fantastic watch.", user: "Karan" }],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.4,
+                reviewCount: 267
+            },
+            {
+                id: 5,
+                name: "Gehena by Estele Fashion Jewelry Anklets for Girls & Women: Rhodium Plated Trendy Touch",
+                price: 249,
+                originalPrice: 1999,
+                discount: "88% Off",
+                images: ["https://m.media-amazon.com/images/I/61A8524C2-L._SY575_.jpg", "https://m.media-amazon.com/images/I/71yP6L5EjUL._SY575_.jpg", "https://m.media-amazon.com/images/I/81bM7d6LdwL._SY575_.jpg"],
+                description: "Fashion Jewelry; Material: Alloy; Plating: Rhodium; Occasion: Casual & Festive Wear; Closure Type: S-Hook, Type: Enamel; Color: Red & Black",
+                category: "Anklet",
+                reviews: [{ rating: 4.2, comment: "Brought peace to my Anklet", user: "Riya" }, { rating: 4, comment: "Very effective!", user: "Neha" }],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.0,
+                reviewCount: 134
+            },
+            {
+                id: 6,
+                name: "HORNBULL Denial Brown Leather Wallet for Men | Wallets Men with RFID Blocking",
+                price: 448,
+                originalPrice: 2499,
+                discount: "82% Off",
+                images: ["https://m.media-amazon.com/images/I/4159C1lsjoL._SX300_SY300_.jpg", "https://m.media-amazon.com/images/I/71FVLiwUl3L._SX466_.jpg", "https://m.media-amazon.com/images/I/81g-1C-yLpL._SY450_.jpg"],
+                description: "SIX MONTH WARRANTY: We offer 6 Month Manufacturing warranty on all our product. This Wallet has been Made in Top Grain Leather, Designed by Skill Handcraft and Used Polyester Cloth Lining inside which is Soft and Durable.",
+                category: "Mens Wallet",
+                reviews: [{ rating: 4.2, comment: "Feels wallet to wear fantasty!", user: "Nisha" }, { rating: 4, comment: "High-quality craftsmanship.", user: "Arjun" }],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.3,
+                reviewCount: 178
+            },
+            {
+                id: 7,
+                name: "GIVA 925 Silver Pure Charm Anklets | Gifts for Women and Girls",
+                price: 199,
+                originalPrice: 999,
+                discount: "80% Off",
+                images: ["https://m.media-amazon.com/images/I/41o1glab3+L._SY575_.jpg", "https://m.media-amazon.com/images/I/61IoRSEwjuL._SY575_.jpg", "https://m.media-amazon.com/images/I/51PFRpbslpL._SY575_.jpg"],
+                description: "Enhance your style with GIVA 925 Silver Pure Charm Anklets, crafted from authentic 925 sterling silver. Designed with an adjustable chain for a perfect fit, these anklets are skin-friendly, lightweight, and elegant. Ideal for daily wear or special occasions, they make an excellent gift for women and girls. Comes with a purity certificate and premium packaging.",
+                category: "Anklet",
+                reviews: [{ rating: 4.2, comment: "Divine energy look!", user: "Riya" }, { rating: 4, comment: "Very sacred nice!", user: "Anita" }],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.5,
+                reviewCount: 234
+            },
+            {
+                id: 8,
+                name: "HORNBULL Mens Combo Brown Wallet and Belt | Gift Set for Men",
+                price: 699,
+                originalPrice: 2999,
+                discount: "77% Off",
+                images: ["https://m.media-amazon.com/images/I/41zf6KAUhKL._SY679_.jpg", "https://m.media-amazon.com/images/I/71a2CoAT9uL._SY450_.jpg", "https://m.media-amazon.com/images/I/81M0cSRuRZL._SY450_.jpg"],
+                description: "This Hornbull Combo Gift set comes with an elegant formal belt and a wallet. Made of Exclusive Leather, Well Designed By Skilled Handcraft Man, Durable Cloth Lining Used in wallet Designed To Accommodate Maximum Needs.",
+                category: "Mens Wallet",
+                reviews: [{ rating: 4.1, comment: "Brought divine peace to very nice.", user: "Riya" }, { rating: 4, comment: "Very effective product!", user: "Siddhant" }],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.2,
+                reviewCount: 298
+            },
+            {
+                id: 9,
+                name: "Shining Jewel Brass Punjabi Sikh Kada For Men (silver)",
+                price: 199,
+                originalPrice: 999,
+                discount: "80% Off",
+                images: ["https://m.media-amazon.com/images/I/61BMTPGSoGL._SY575_.jpg", "https://m.media-amazon.com/images/I/61vv66R-AFL._SY575_.jpg", "https://m.media-amazon.com/images/I/51eQ9n8nq2L._SY575_.jpg"],
+                description: "Versatile Wear: Ideal for daily wear or special events, offering a stylish accessory that complements any outfit. Designed with a smooth finish for a comfortable fit, making it suitable for extended wear.",
+                category: "Kada",
+                reviews: [{ rating: 4.1, comment: "Divine protection and strength!", user: "Riya" }, { rating: 4, comment: "Very sacred and powerful!", user: "Siddhant" }],
+                stock: true,
+                delivery: "Free Delivery",
+                returnPolicy: "7-Day Return Policy",
+                rating: 4.6,
+                reviewCount: 156
+            }
+        ];
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let discount = 0;
+        function showLoading() {
+            document.getElementById('loading-overlay').style.display = 'flex';
+        }
+        function hideLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+        function updateCart() {
+            const cartCount = document.getElementById('cart-count');
+            const checkoutCartItems = document.getElementById('checkout-cart-items');
+            const checkoutSubtotal = document.getElementById('checkout-subtotal');
+            const checkoutShipping = document.getElementById('checkout-shipping');
+            const checkoutDiscount = document.getElementById('checkout-discount');
+            const checkoutTotal = document.getElementById('checkout-total');
+            if (!cartCount || !checkoutCartItems || !checkoutSubtotal || !checkoutShipping || !checkoutDiscount || !checkoutTotal) {
+                console.warn('One or more checkout elements are missing in the DOM.');
+                return;
+            }
+            cart = cart.filter(item =>
+                item &&
+                typeof item === 'object' &&
+                item.id &&
+                item.name &&
+                item.price &&
+                item.quantity &&
+                Array.isArray(item.images) &&
+                item.images.length > 0
+            );
+            localStorage.setItem('cart', JSON.stringify(cart));
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            checkoutCartItems.innerHTML = cart.length === 0 ?
+                '<div class="text-center p-4"><i class="fas fa-shopping-cart fa-3x mb-3" style="color: var(--accent-blue); opacity: 0.5;"></i><p class="text-muted">Your cart is empty.</p></div>' :
+                cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.images[0]}" alt="${item.name}">
+                        <div class="item-details">
+                            <p class="mb-1 fw-semibold">${item.name}</p>
+                            ${item.selectedColor ? `<p class="mb-1 text-muted">Color: ${item.selectedColor}</p>` : ''}
+                            <p class="mb-0 text-muted">₹${item.price} x <input type="number" value="${item.quantity}" min="1" onchange="updateQuantity(${item.id}, this.value${item.selectedColor ? `, '${item.selectedColor}'` : ''})"></p>
+                        </div>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart(${item.id}${item.selectedColor ? `, '${item.selectedColor}'` : ''})" title="Remove item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const shipping = 0; // Free delivery
+            const total = subtotal + shipping - discount;
+            checkoutSubtotal.textContent = subtotal.toFixed(2);
+            checkoutShipping.textContent = shipping.toFixed(2);
+            checkoutDiscount.textContent = discount.toFixed(2);
+            checkoutTotal.textContent = total.toFixed(2);
+            const orderDetails = cart.map(item => `${item.name}${item.selectedColor ? ` (${item.selectedColor})` : ''} x ${item.quantity} = ₹${item.price * item.quantity}`).join('\n');
+            const orderDetailsElement = document.getElementById('order-details');
+            if (orderDetailsElement) {
+                orderDetailsElement.value = `Order Summary:\n${orderDetails}\nSubtotal: ₹${subtotal.toFixed(2)}\nShipping: ₹${shipping.toFixed(2)}\nDiscount: ₹${discount.toFixed(2)}\nTotal: ₹${total.toFixed(2)}`;
+            }
+        }
+        function updateQuantity(productId, quantity, color = null) {
+            const cartItem = cart.find(item => item.id === productId && (!color || item.selectedColor === color));
+            const qty = parseInt(quantity);
+            if (cartItem && qty > 0) {
+                cartItem.quantity = qty;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCart();
+            } else if (qty <= 0) {
+                removeFromCart(productId, color);
+            }
+        }
+        function removeFromCart(productId, color = null) {
+            cart = cart.filter(item => !(item.id === productId && (!color || item.selectedColor === color)));
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCart();
+            const toast = document.createElement('div');
+            toast.innerHTML = '<i class="fas fa-check me-2"></i>Item removed from cart';
+            toast.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: linear-gradient(135deg, #28a745, #20c997);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                z-index: 9999;
+                font-weight: 500;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+                animation: slideInRight 0.3s ease-out;
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        function applyCoupon() {
+            const couponCode = document.getElementById('coupon').value.trim().toUpperCase();
+            const couponResult = document.getElementById('coupon-result');
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            showLoading();
+            setTimeout(() => {
+                hideLoading();
+                if (couponCode === 'COSMIC15') {
+                    discount = subtotal * 0.15;
+                    couponResult.innerHTML = '<i class="fas fa-check-circle me-2"></i>Coupon applied! 15% discount';
+                    couponResult.style.color = '#28a745';
+                    couponResult.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        couponResult.style.transform = 'scale(1)';
+                    }, 200);
+                } else if (couponCode === '') {
+                    discount = 0;
+                    couponResult.textContent = '';
+                } else {
+                    discount = 0;
+                    couponResult.innerHTML = '<i class="fas fa-times-circle me-2"></i>Invalid coupon code';
+                    couponResult.style.color = '#dc3545';
+                }
+                updateCart();
+            }, 800);
+        }
+        function getShippingCharges() {
+            return 0; // Free delivery
+        }
+        function generateOrderId() {
+            return 'GAN' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        }
+        function showOrderPopup(orderId, customerDetails, orderDetails, subtotal, discount, total) {
+            const popup = document.getElementById('order-popup');
+            const orderDetailsDisplay = document.getElementById('order-details-display');
+            orderDetailsDisplay.innerHTML = `
+                <p><strong>Order ID:</strong> ${orderId}</p>
+                <p><strong>Name:</strong> ${customerDetails.name}</p>
+                <p><strong>Email:</strong> ${customerDetails.email}</p>
+                <p><strong>Address:</strong> ${customerDetails.address}, ${customerDetails.city}, ${customerDetails.pincode}</p>
+                <p><strong>Mobile:</strong> ${customerDetails.number}</p>
+                <p><strong>Payment Method:</strong> ${customerDetails.payment}</p>
+                <hr style="border-color: rgba(0, 123, 255, 0.2);">
+                <p><strong>Order Items:</strong></p>
+                ${cart.map(item => `<p>${item.name}${item.selectedColor ? ` (${item.selectedColor})` : ''} x ${item.quantity} = ₹${item.price * item.quantity}</p>`).join('')}
+                <p><strong>Subtotal:</strong> ₹${subtotal.toFixed(2)}</p>
+                <p><strong>Shipping:</strong> ₹0.00</p>
+                <p><strong>Discount:</strong> -₹${discount.toFixed(2)}</p>
+                <p><strong>Total:</strong> ₹${total.toFixed(2)}</p>
+            `;
+            popup.style.display = 'flex';
+        }
+        function closeOrderPopup() {
+            const popup = document.getElementById('order-popup');
+            popup.style.display = 'none';
+            window.location.href = 'index.html';
+        }
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add items to your cart before placing an order.');
+                return;
+            }
+            const requiredFields = ['name', 'email', 'address', 'city', 'pincode'];
+            let isValid = true;
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    element.style.borderColor = '#dc3545';
+                    element.style.boxShadow = '0 0 0 0.25rem rgba(220, 53, 69, 0.25)';
+                    isValid = false;
+                } else {
+                    element.style.borderColor = 'var(--accent-blue)';
+                    element.style.boxShadow = '0 0 0 0.25rem rgba(0, 123, 255, 0.25)';
+                }
+            });
+            if (!isValid) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            showLoading();
+            const orderId = generateOrderId();
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const shipping = 0;
+            const total = subtotal - discount;
+            const customerDetails = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                number: document.getElementById('number').value,
+                pincode: document.getElementById('pincode').value,
+                payment: document.querySelector('input[name="payment"]:checked').value
+            };
+            document.getElementById('order-id').value = orderId;
+            const orderDetails = cart.map(item => `${item.name}${item.selectedColor ? ` (${item.selectedColor})` : ''} x ${item.quantity} = ₹${item.price * item.quantity}`).join('\n');
+            const fullOrderDetails = `
+                Order ID: ${orderId}
+                Customer Name: ${customerDetails.name}
+                Email: ${customerDetails.email}
+                Address: ${customerDetails.address}, ${customerDetails.city}, ${customerDetails.pincode}
+                Mobile: ${customerDetails.number}
+                Payment Method: ${customerDetails.payment}
+                Order Summary:
+                ${orderDetails}
+                Subtotal: ₹${subtotal.toFixed(2)}
+                Shipping: ₹${shipping.toFixed(2)}
+                Discount: ₹${discount.toFixed(2)}
+                Total: ₹${total.toFixed(2)}
+            `;
+            document.getElementById('order-details').value = fullOrderDetails;
+            setTimeout(() => {
+                hideLoading();
+                showOrderPopup(orderId, customerDetails, orderDetails, subtotal, discount, total);
+                const form = document.getElementById('checkout-form');
+                const formData = new FormData(form);
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData
+                }).then(response => {
+                    if (response.ok) {
+                        console.log('Form submitted successfully');
+                        cart = [];
+                        localStorage.setItem('cart', JSON.stringify(cart));
+                        updateCart();
+                    } else {
+                        console.error('Form submission failed');
+                        alert('There was an issue submitting your order. Please try again.');
+                    }
+                }).catch(error => {
+                    console.error('Error:', error);
+                    alert('There was an error submitting your order. Please try again.');
+                });
+            }, 2000);
+        });
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+            }
+        });
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCart();
+            hideLoading();
+        });
+    </script>
+</body>
+</html>

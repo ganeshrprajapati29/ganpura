@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn about Ganpura - Your Everything Store. Discover our professional journey, mission, values, and commitment to excellence in e-commerce.">
+    <title>About Us - Ganpura</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/png" href="https://ganpura.in/final_logo.png">
+    <!-- Hotjar Tracking Code for https://ganpura.in/ -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:6505562,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+        <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N3Y7E9BD7G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-N3Y7E9BD7G');
+</script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2874f0;
+            --secondary-color: #fb641b;
+            --success-color: #388e3c;
+            --warning-color: #ff9f00;
+            --danger-color: #f62d51;
+            --dark-text: #212121;
+            --light-text: #878787;
+            --border-color: #e0e0e0;
+            --white: #ffffff;
+            --light-gray: #f1f3f6;
+            --card-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            --card-hover-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            --gradient-blue: linear-gradient(135deg, #2874f0 0%, #1e5db8 100%);
+            --gradient-orange: linear-gradient(135deg, #fb641b 0%, #e55100 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: var(--dark-text);
+            background-color: var(--light-gray);
+        }
+
+        /* Header */
+        .navbar {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color) !important;
+            text-decoration: none;
+        }
+
+        .navbar-brand:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--dark-text) !important;
+            padding: 0.5rem 1rem !important;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            margin: 0 0.2rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            background: rgba(40, 116, 240, 0.1);
+        }
+
+        .cart-count {
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #2874f0 0%, #fb641b 100%);
+            color: white;
+            padding: 4rem 0 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://img.freepik.com/premium-photo/3d-rendering-shoping-cart-minimal-earth_172660-443.jpg' );
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero-content p {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Sections */
+        .about-section {
+            padding: 3rem 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-text);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-blue);
+            border-radius: 2px;
+        }
+
+        .about-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--dark-text);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-desc {
+            font-size: 0.95rem;
+            color: var(--light-text);
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .team-card:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-5px);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .team-social a {
+            color: var(--light-text);
+            font-size: 1.25rem;
+            transition: color 0.3s ease;
+        }
+
+        .team-social a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Values List */
+        .values-list {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .values-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .values-list li:hover {
+            box-shadow: var(--card-hover-shadow);
+            transform: translateY(-2px);
+        }
+
+        .values-icon {
+            font-size: 1.5rem;
+            color: var(--success-color);
+            margin-right: 1rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .values-content {
+            flex-grow: 1;
+        }
+
+        .values-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .values-desc {
+            font-size: 0.95rem;
+            color: var(--light-text);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: var(--border-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 1rem 2rem;
+            clear: both;
+        }
+
+        .timeline-item:nth-child(odd) {
+            float: left;
+            text-align: right;
+            padding-right: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            float: right;
+            text-align: left;
+            padding-left: 3rem;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .timeline-year {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--dark-text);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: var(--light-gray);
+            padding: 3rem 0;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-detail {
+            font-size: 1rem;
+            color: var(--dark-text);
+        }
+
+        .contact-detail a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .contact-detail a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: white;
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h5 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 2rem;
+            text-align: center;
+            color: #aaa;
+        }
+
+        /* Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 0 2rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 3rem !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+            }
+            
+            .timeline-dot {
+                left: 10px !important;
+                right: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <div class="brand-logo d-flex align-items-center">
+                    <a href="index.html">    <img src="https://i.ibb.co/tTX4NW0p/ganpura.jpg" alt="Ganpura Logo" class="logo-image me-2" style="width: 150px; height: 100px; object-fit: contain; border-radius: 12px; box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);"></a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#shop">Store</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#cart" onclick="openSidebar()">
+                            <i class="fas fa-shopping-cart"></i> Cart 
+                            <span class="cart-count" id="cart-count-nav">0</span>
+                        </a>
+                    </li>
+                    <!-- <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li> -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>About Ganpura</h1>
+                <p>Your Trusted Partner in Comprehensive E-Commerce Solutions</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Overview -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Our Story</h2>
+            <p class="about-text scroll-reveal">Ganpura, established in 2023 and headquartered in Noida, Uttar Pradesh, India, is a dynamic e-commerce platform dedicated to providing an extensive range of high-quality products. As "Your Everything Store," we specialize in categories including watches, anklets, wallets, and kadas, ensuring our customers have access to premium items that enhance their lifestyle. Our commitment to excellence is reflected in our rigorous quality assurance processes and customer-centric approach.</p>
+            
+            <p class="about-text scroll-reveal">From our inception, Ganpura has focused on bridging the gap between quality products and discerning customers across India. We leverage advanced supply chain management and strategic partnerships to offer competitive pricing without compromising on authenticity or service quality. Our platform is designed to provide a seamless shopping experience, backed by robust technology infrastructure and a dedicated team of professionals.</p>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="about-section" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Mission & Vision</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="feature-card scroll-reveal">
+                        <i class="fas fa-bullseye feature-icon"></i>
+                        <h3 class="feature-title">Our Mission</h3>
+                        <p class="feature-desc">To deliver exceptional value through a diverse product portfolio, ensuring customer satisfaction with reliable, authentic products and superior service. We aim to make premium shopping accessible to all while maintaining the highest standards of integrity and innovation.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card scroll-reveal">
+                        <i class="fas fa-binoculars feature-icon"></i>
+                        <h3 class="feature-title">Our Vision</h3>
+                        <p class="feature-desc">To become the leading e-commerce destination in India for lifestyle products, fostering long-term customer relationships through continuous improvement, sustainable practices, and technological advancement. We envision a future where Ganpura is synonymous with trust and excellence in online retail.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Core Values</h2>
+            <ul class="values-list">
+                <li class="scroll-reveal">
+                    <i class="fas fa-check-circle values-icon"></i>
+                    <div class="values-content">
+                        <h4 class="values-title">Customer Centricity</h4>
+                        <p class="values-desc">We prioritize customer needs by offering personalized experiences, responsive support, and hassle-free policies including free delivery and 7-day returns.</p>
+                    </div>
+                </li>
+                <li class="scroll-reveal">
+                    <i class="fas fa-shield-alt values-icon"></i>
+                    <div class="values-content">
+                        <h4 class="values-title">Integrity & Authenticity</h4>
+                        <p class="values-desc">All products undergo stringent quality checks to ensure 100% authenticity, backed by manufacturer warranties and transparent business practices.</p>
+                    </div>
+                </li>
+                <li class="scroll-reveal">
+                    <i class="fas fa-leaf values-icon"></i>
+                    <div class="values-content">
+                        <h4 class="values-title">Sustainability</h4>
+                        <p class="values-desc">We partner with eco-friendly suppliers and implement green packaging solutions to minimize environmental impact while promoting responsible consumption.</p>
+                    </div>
+                </li>
+                <li class="scroll-reveal">
+                    <i class="fas fa-lightbulb values-icon"></i>
+                    <div class="values-content">
+                        <h4 class="values-title">Innovation</h4>
+                        <p class="values-desc">Continuously adopting cutting-edge technology to enhance user experience, from AI-driven recommendations to secure payment systems.</p>
+                    </div>
+                </li>
+                <li class="scroll-reveal">
+                    <i class="fas fa-users values-icon"></i>
+                    <div class="values-content">
+                        <h4 class="values-title">Team Excellence</h4>
+                        <p class="values-desc">Fostering a collaborative work environment that values diversity, professional growth, and employee well-being.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Company Timeline -->
+    <section class="about-section" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item scroll-reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2023</div>
+                        <p class="timeline-desc">Ganpura founded in Noida, India, with initial focus on premium watches and jewelry. Launched online platform with core product categories.</p>
+                    </div>
+                </div>
+                <div class="timeline-item scroll-reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024</div>
+                        <p class="timeline-desc">Expanded product range to include wallets and kadas. Achieved 50,000+ customer base and implemented nationwide free delivery.</p>
+                    </div>
+                </div>
+                <div class="timeline-item scroll-reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <p class="timeline-desc">Introduced sustainability initiatives and enhanced digital infrastructure. Partnered with leading manufacturers for exclusive collections.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Contact Information -->
+    <section class="contact-info">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Get in Touch</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="contact-card scroll-reveal">
+                        <i class="fas fa-map-marker-alt contact-icon"></i>
+                        <h4 class="contact-title">Our Location</h4>
+                        <p class="contact-detail">Sector 62, Noida, Uttar Pradesh, 201301, India</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card scroll-reveal">
+                        <i class="fas fa-phone-alt contact-icon"></i>
+                        <h4 class="contact-title">Phone Support</h4>
+                        <p class="contact-detail"><a href="tel:+918510930347">+91 85109 30347</a></p>
+                        <p class="contact-detail">Available: 9 AM - 9 PM (Mon-Sun)</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card scroll-reveal">
+                        <i class="fas fa-envelope contact-icon"></i>
+                        <h4 class="contact-title">Email Us</h4>
+                        <p class="contact-detail"><a href="mailto:support@ganpura.in">support@ganpura.in</a></p>
+                        <p class="contact-detail">Response within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <p><a href="warranty.html"><i class="fas fa-shield-alt"></i> Warranty</a></p>
+                    <p><a href="track.html"><i class="fas fa-shipping-fast"></i> Track Order</a></p>
+                    <p><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></p>
+                    <p><a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a></p>
+                    <p><a href="shipping.html"><i class="fas fa-truck"></i> Shipping</a></p>
+                    <p><a href="term&condition.html"><i class="fas fa-file-alt"></i> Terms & Conditions</a></p>
+                    <p><a href="privacy.html"><i class="fas fa-shield-alt"></i> Privacy Policy</a></p>
+                </div>
+                <div class="footer-section">
+                    <h5>Customer Support</h5>
+                    <p><a href="shipping.html">Shipping Info</a></p>
+                    <p><a href="return.html"><i class="fas fa-undo-alt"></i> Return Policy</a></p>
+                    <p><a href="faq.html">FAQ</a></p>
+                    <p><a href="mailto:support@ganpura.in">Support</a></p>
+                    <p><a href="track.html">Track Order</a></p>
+                </div>
+                <div class="footer-section">
+                    <h5>Get in Touch</h5>
+                    <p><i class="fas fa-phone me-2"></i>+91 8510930347</p>
+                    <p><i class="fas fa-envelope me-2"></i>support@ganpura.in</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i>Noida, Uttar Pradesh, India</p>
+                    <p><i class="fas fa-clock me-2"></i>Business Hours: 9 AM - 9 PM (Mon-Sun)</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/ganpura.in?mibextid=ZbWKwL" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/ganpura.in?igsh=MWRieDQ3d2I2bW5hNA==" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/918510930347" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2025 Ganpura. All rights reserved.</p>
+                <p class="mt-2"><small>Made in India with ❤️ | Trusted by 50,000+ Happy Customers</small></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script>
+        // Basic cart update
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function updateCart() {
+            const cartCountNav = document.getElementById('cart-count-nav');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountNav.textContent = totalItems;
+        }
+
+        // Scroll reveal animation
+        function revealOnScroll() {
+            const elements = document.querySelectorAll('.scroll-reveal:not(.revealed)');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('revealed');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCart();
+            revealOnScroll();
+        });
+    </script>
+</body>
+</html>
